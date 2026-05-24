@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 from collections.abc import AsyncIterator
 
@@ -100,4 +102,3 @@ async def _sse_answer(req: ChatRequest) -> AsyncIterator[str]:
 
 def sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
-

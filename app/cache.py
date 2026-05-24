@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import hashlib
 
 from redis.asyncio import Redis
@@ -26,4 +28,3 @@ class AnswerCache:
             await self.redis.set(self.make_key(req), answer, ex=ttl)
         except Exception:
             return
-

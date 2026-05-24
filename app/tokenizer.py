@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import re
 
 
@@ -30,4 +32,3 @@ def chinese_ngrams(text: str) -> list[str]:
     if len(text) <= 2:
         return [text]
     return [text[i : i + 2] for i in range(len(text) - 1)]
-

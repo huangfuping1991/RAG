@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import re
 from pathlib import Path
 
@@ -5,7 +7,7 @@ import fitz
 
 
 TITLE_PATTERN = re.compile(
-    r"^(第[一二三四五六七八九十百]+[章节]|[一二三四五六七八九十]+、|\d+(\.\d+)*\s+).{2,60}$"
+    r"^(第[一二三四五六七八九十百]+[章节]|[一二三四五六七八九十]+、|\d+(\.\d+)+\s+).{2,60}$"
 )
 
 
@@ -30,6 +32,8 @@ def looks_like_header_or_footer(line: str) -> bool:
 def is_title(line: str) -> bool:
     if len(line) > 80:
         return False
+    if re.fullmatch(r"20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日", line):
+        return False
     return bool(TITLE_PATTERN.match(line))
 
 
@@ -39,7 +43,7 @@ def parse_pdf(pdf_path: Path) -> list[dict]:
     The parser keeps page numbers and coarse title signals. In a production
     system, this is where table extraction and OCR fallback would be plugged in.
     """
-    doc = fitz.open(pdf_path)
+    doc = fitz.open(stream=pdf_path.read_bytes(), filetype="pdf")
     pages: list[dict] = []
 
     for page_idx, page in enumerate(doc, start=1):
@@ -64,4 +68,3 @@ def parse_pdf(pdf_path: Path) -> list[dict]:
         pages.append({"page": page_idx, "blocks": blocks})
 
     return pages
-

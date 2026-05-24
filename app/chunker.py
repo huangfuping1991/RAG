@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import hashlib
 import re
 from pathlib import Path
@@ -9,6 +11,7 @@ DOC_TYPE_MAP = {
     "基金合同": "fund_contract",
     "招募说明书": "prospectus",
     "产品资料概要": "product_summary",
+    "季度报告": "quarterly_report",
     "公告": "announcement",
     "定期报告": "periodic_report",
 }
@@ -24,6 +27,16 @@ def infer_doc_type(filename: str) -> str | None:
         if keyword in filename:
             return doc_type
     return None
+
+
+def infer_fund_name(filename: str) -> str | None:
+    stem = Path(filename).stem
+    stem = re.sub(r"^\d{6}[_-]?", "", stem)
+    stem = re.sub(r"_?20\d{6}$", "", stem)
+    for keyword in DOC_TYPE_MAP:
+        stem = stem.replace(keyword, "")
+    stem = re.sub(r"\d{4}年第\d季度报告", "", stem)
+    return stem.strip("_- ") or None
 
 
 def infer_date(filename: str) -> str | None:
@@ -72,6 +85,7 @@ def make_chunk_id(source_file: str, page: int, idx: int, text: str) -> str:
 def build_chunks(pdf_path: Path, pages: list[dict]) -> list[Chunk]:
     filename = pdf_path.name
     fund_code = infer_fund_code(filename)
+    fund_name = infer_fund_name(filename)
     doc_type = infer_doc_type(filename)
     doc_date = infer_date(filename)
 
@@ -90,7 +104,10 @@ def build_chunks(pdf_path: Path, pages: list[dict]) -> list[Chunk]:
                 if text.startswith("第") and ("章" in text or "节" in text):
                     section_path = [text]
                 elif re.match(r"^[一二三四五六七八九十]+、", text):
-                    section_path = section_path[:1] + [text]
+                    section_path = [text]
+                elif match := re.match(r"^(\d+(?:\.\d+)+)\s+", text):
+                    level = match.group(1).count(".")
+                    section_path = section_path[: max(level - 1, 0)] + [text]
                 else:
                     section_path = section_path[:2] + [text]
                 continue
@@ -105,6 +122,7 @@ def build_chunks(pdf_path: Path, pages: list[dict]) -> list[Chunk]:
                         id=make_chunk_id(filename, page_no, idx, piece),
                         text=piece,
                         fund_code=fund_code,
+                        fund_name=fund_name,
                         doc_type=doc_type,
                         chapter_title=section_path[-1] if section_path else None,
                         section_path=section_path.copy(),
@@ -119,4 +137,3 @@ def build_chunks(pdf_path: Path, pages: list[dict]) -> list[Chunk]:
                 )
 
     return chunks
-

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from app.schemas import RetrievedChunk
 
 
@@ -41,4 +43,3 @@ def build_messages(query: str, results: list[RetrievedChunk]) -> list[dict]:
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_prompt},
     ]
-

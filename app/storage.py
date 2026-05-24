@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 import pickle
 from pathlib import Path
@@ -42,4 +44,3 @@ def save_vectors(vectors: np.ndarray, path: Path) -> None:
 
 def load_vectors(path: Path) -> np.ndarray:
     return np.load(path)
-

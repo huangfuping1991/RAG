@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import AsyncIterator
 
 from openai import AsyncOpenAI
@@ -21,4 +23,3 @@ class QwenClient:
             delta = chunk.choices[0].delta.content
             if delta:
                 yield delta
-

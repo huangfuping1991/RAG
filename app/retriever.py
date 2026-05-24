@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -106,4 +108,3 @@ def normalize_scores(scores: np.ndarray) -> np.ndarray:
     if max_score - min_score < 1e-6:
         return np.zeros_like(scores, dtype=np.float32)
     return (scores - min_score) / (max_score - min_score)
-

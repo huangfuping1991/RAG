@@ -14,6 +14,7 @@
 ## 1. 安装依赖
 
 ```bash
+conda activate DL
 pip install -r requirements.txt
 ```
 
@@ -79,4 +80,3 @@ PDF 文档
   -> prompt assembly
   -> Qwen SSE answer
 ```
-
