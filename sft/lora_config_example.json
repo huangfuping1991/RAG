@@ -1,0 +1,13 @@
+{
+  "base_model": "Qwen-32B",
+  "method": "LoRA",
+  "task": "financial_instruction_tuning",
+  "data_file": "sft/sft_samples.jsonl",
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "learning_rate": 0.0001,
+  "epochs": 3,
+  "note": "这是配置样例，用于说明 badcase 如何沉淀为 SFT 数据；本项目不执行真实训练。"
+}
+

@@ -13,6 +13,10 @@ class QwenClient:
         self.client = AsyncOpenAI(api_key=settings.qwen_api_key, base_url=settings.qwen_base_url)
 
     async def stream_chat(self, messages: list[dict]) -> AsyncIterator[str]:
+        if not self.settings.qwen_api_key:
+            yield "当前未配置 Qwen API Key，已完成检索和上下文组装。请在 `.env` 中配置 QWEN_API_KEY 后获取模型生成答案。"
+            return
+
         stream = await self.client.chat.completions.create(
             model=self.settings.qwen_model,
             messages=messages,

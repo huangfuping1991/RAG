@@ -1,0 +1,8 @@
+{"query":"022717 这只基金的赎回费是多少？","fund_code":"022717","expected_doc_type":"prospectus","expected_keywords":["赎回费","赎回费用","费率"]}
+{"query":"永赢锐见进取混合的申购费率是多少？","fund_code":"022717","expected_doc_type":"prospectus","expected_keywords":["申购费","申购费率","费率"]}
+{"query":"022717 的投资范围是什么？","fund_code":"022717","expected_doc_type":"prospectus","expected_keywords":["投资范围"]}
+{"query":"这只基金风险收益特征是什么？","fund_code":"022717","expected_doc_type":"prospectus","expected_keywords":["风险收益特征"]}
+{"query":"2026 年一季度基金经理是谁？","fund_code":"022717","expected_doc_type":"quarterly_report","expected_keywords":["基金经理","李文宾"]}
+{"query":"2026 年一季度基金资产组合情况？","fund_code":"022717","expected_doc_type":"quarterly_report","expected_keywords":["基金资产组合","权益投资","股票"]}
+{"query":"022717 最新净值是多少？","fund_code":"022717","expected_doc_type":"quarterly_report","expected_keywords":["基金份额净值","净值"]}
+

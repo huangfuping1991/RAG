@@ -13,6 +13,11 @@ KEYWORDS = ["赎回费", "申购费", "投资范围", "风险收益特征", "基
 
 
 def inspect(input_dir: Path, pattern: str) -> None:
+    """快速检查 PDF 解析质量。
+
+    这个脚本不建向量索引，只看“切分出来的 chunk 是否像样”，适合调试 PDF 解析。
+    """
+
     paths = sorted(input_dir.glob(pattern))
     print("matched:", [p.name for p in paths])
 
@@ -23,13 +28,7 @@ def inspect(input_dir: Path, pattern: str) -> None:
         print(f"\nFILE {path.name}")
         print("pages", len(pages), "chunks", len(chunks))
         print("doc_types", sorted({str(chunk.doc_type) for chunk in chunks}))
-        print(
-            "content_types",
-            {
-                content_type: sum(1 for chunk in chunks if chunk.content_type == content_type)
-                for content_type in sorted({chunk.content_type for chunk in chunks})
-            },
-        )
+        print("content_types", count_by(chunks, "content_type"))
 
         print("sample_sections")
         seen: set[str] = set()
@@ -43,14 +42,16 @@ def inspect(input_dir: Path, pattern: str) -> None:
 
         print("keyword_hits")
         for keyword in KEYWORDS:
-            hits = [
-                chunk
-                for chunk in chunks
-                if keyword in chunk.text or keyword in " ".join(chunk.section_path)
-            ]
+            hits = [chunk for chunk in chunks if keyword in chunk.text or keyword in " ".join(chunk.section_path)]
             preview = hits[0].text[:180].replace("\n", " ") if hits else ""
             print(keyword, len(hits), preview)
 
 
+def count_by(chunks, field: str) -> dict:
+    values = sorted({getattr(chunk, field) for chunk in chunks})
+    return {value: sum(1 for chunk in chunks if getattr(chunk, field) == value) for value in values}
+
+
 if __name__ == "__main__":
     inspect(Path.home() / "Downloads", "022717_*.pdf")
+
